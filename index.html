@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Album DB</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23333' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23333' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ff3b1f'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23111'/%3E%3Cpath d='M14 20a22 22 0 0 1 12-9' stroke='%23fff' stroke-opacity='.35' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23333' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23333' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ff3b1f'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23111'/%3E%3Cpath d='M14 20a22 22 0 0 1 12-9' stroke='%23fff' stroke-opacity='.35' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f1012">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Album DB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -366,7 +371,7 @@ details.trk li span:last-child{color:var(--mut);white-space:nowrap}
 .tw{max-width:1000px;margin:0 auto;padding:18px max(5vw,16px) 60px}
 .tw h3{font-size:22px;margin:30px 0 4px;line-height:1.15}
 .tw .sub{font-size:14px;color:var(--mut);margin:0 0 12px}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px}
+.tlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px}
 .trow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .trow .tc{flex:0 0 150px;scroll-snap-align:start}
 .tc{position:relative;border:0;padding:0;background:none;text-align:left;cursor:pointer}
@@ -379,7 +384,7 @@ details.trk li span:last-child{color:var(--mut);white-space:nowrap}
 .tc .x{position:absolute;top:6px;right:6px;z-index:3;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;line-height:1;display:grid;place-items:center}
 .tmore{margin-top:18px}
 .tempty{padding:40px 20px;text-align:center;border:2px dashed var(--line);border-radius:18px;color:var(--mut);margin-top:20px}
-@media(max-width:600px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.trow .tc{flex-basis:132px}}
+@media(max-width:600px){.tlgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.trow .tc{flex-basis:132px}}
 </style>
 <div id="tipsv" aria-label="Tips til deg">
   <div class="ttop"><a href="#">‹ Tilbake</a><h2>Forslag</h2></div>
@@ -455,6 +460,34 @@ details.trk li span:last-child{color:var(--mut);white-space:nowrap}
 .cust label{display:grid;gap:6px;font-size:13px;color:var(--mut)}
 .cust input{width:100%;height:48px;border:2px solid var(--line);border-radius:12px;background:none;padding:3px}
 </style>
+<style>
+.lfg{margin:12px 0 4px;background:var(--card);border-radius:14px;padding:4px 14px;font-size:14px}
+.lfg summary{cursor:pointer;font-weight:600;padding:10px 0}
+.lfg ol{margin:0 0 8px;padding-left:20px;display:grid;gap:8px}
+.lfg a{color:var(--acc);font-weight:600}
+.lfg p{color:var(--mut);margin:0 0 12px}
+.sain{height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
+#saStat.ok{color:var(--sup)}#saStat.err{color:#ff4d5e}
+.dzt{font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+#welv .sheet h2{margin:0 0 6px;font-size:28px}
+.welc{display:grid;gap:10px;margin:16px 0 20px}
+.welc div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;background:var(--card);border-radius:16px;padding:12px 14px}
+.welc span{font-size:24px;line-height:1.2}
+.welc b{display:block;font-size:16px}
+.welc small{color:var(--mut);font-size:14px}
+</style>
+<div class="veil" id="welv">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="welT">
+    <h2 id="welT">Velkommen til Album DB</h2>
+    <p class="mut" style="margin:0">Din egen platehylle, med karakterer fra 1 til 10.</p>
+    <div class="welc">
+      <div><span>🎚️</span><p style="margin:0"><b>Ranger album</b><small>Søk blant tusenvis av album og gi dem en karakter. Tiererne havner på din egen vegg.</small></p></div>
+      <div><span>📈</span><p style="margin:0"><b>Se hva du faktisk hører på</b><small>Les inn lyttehistorikken fra Spotify, og koble til Last.fm for nye avspillinger.</small></p></div>
+      <div><span>🔒</span><p style="margin:0"><b>Alt er ditt</b><small>Ingenting lagres på noen server. Alt ligger i nettleseren din, så ta backup under ⚙︎ innimellom.</small></p></div>
+    </div>
+    <div class="acts" style="flex-wrap:wrap"><button class="btn" id="welRest" type="button">Jeg har en backup</button><span class="sp"></span><button class="btn red" id="welGo" type="button">Kom i gang</button></div>
+  </div>
+</div>
 <div class="veil" id="setv">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setT" style="max-height:90vh;overflow:auto">
     <h3 id="setT" style="margin:0;font-size:22px">Tema</h3>
@@ -473,14 +506,25 @@ details.trk li span:last-child{color:var(--mut);white-space:nowrap}
     <h3 style="margin:22px 0 6px;font-size:22px">Lyttehistorikk</h3>
     <p class="mut" style="margin:0 0 10px;font-size:14px" id="saInfo"></p>
     <label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Les inn fra Spotify (.zip eller .json)<input type="file" id="saFile" accept=".zip,.json,application/json,application/zip" multiple hidden></label>
-    <div style="display:grid;gap:8px;margin:14px 0 6px">
-      <label style="display:grid;gap:4px;font-size:14px">Last.fm-brukernavn<input id="saUser" autocomplete="off" style="height:40px;border-radius:10px;padding:0 10px;font:inherit"></label>
-      <label style="display:grid;gap:4px;font-size:14px">Last.fm API-nøkkel (last.fm/api/account/create)<input id="saKey" autocomplete="off" style="height:40px;border-radius:10px;padding:0 10px;font:inherit"></label>
-      <button class="btn" type="button" id="saSync">Lagre og hent nye avspillinger</button>
+    <details class="lfg" id="saGuide"><summary>Slik kobler du til Last.fm (ca. 5 minutter)</summary>
+      <ol>
+        <li>Har du ikke konto: <a href="https://www.last.fm/join" target="_blank" rel="noopener">lag en gratis konto på Last.fm</a>.</li>
+        <li><a href="https://www.last.fm/settings/applications" target="_blank" rel="noopener">Koble Spotify til Last.fm</a>. Finn «Spotify Scrobbling» og trykk «Connect». Fra nå av blir alt du hører på, logget.</li>
+        <li><a href="https://www.last.fm/api/account/create" target="_blank" rel="noopener">Lag en API-nøkkel</a>. Fyll inn e-posten din og et navn, for eksempel «Album DB». Resten kan stå tomt. Trykk «Submit».</li>
+        <li>Kopier verdien ved <b>API key</b>. Ikke ta «Shared secret».</li>
+        <li>Lim inn brukernavnet og nøkkelen under, og trykk «Koble til».</li>
+      </ol>
+      <p>Last.fm har bare avspillingene fra etter at du koblet til Spotify. Eldre historikk leser du inn fra Spotify-filen over.</p>
+    </details>
+    <div style="display:grid;gap:8px;margin:10px 0 6px">
+      <label style="display:grid;gap:4px;font-size:14px">Last.fm-brukernavn<input id="saUser" autocomplete="off" autocapitalize="off" spellcheck="false" class="sain"></label>
+      <label style="display:grid;gap:4px;font-size:14px">API key<input id="saKey" autocomplete="off" autocapitalize="off" spellcheck="false" class="sain" placeholder="32 tegn, tall og bokstaver"></label>
+      <button class="btn" type="button" id="saSync">Koble til og hent avspillinger</button>
+      <p id="saStat" class="mut" style="margin:0;font-size:14px" aria-live="polite"></p>
     </div>
     <button class="btn" type="button" id="saClear" style="margin-top:6px">Slett lyttehistorikken</button>
     <h3 style="margin:22px 0 6px;font-size:22px">Backup</h3>
-    <p class="mut" style="margin:0 0 10px;font-size:14px">Rangeringer, Lytt senere og innstillinger ligger bare i denne nettleseren. Ta backup jevnlig.</p>
+    <p class="mut" style="margin:0 0 10px;font-size:14px">Rangeringer, Lytt senere, artister du følger og innstillinger ligger bare i denne nettleseren. Ta backup jevnlig. Lyttehistorikken er ikke med i backupen, men kan leses inn på nytt.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="saExp">Last ned backup</button><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Gjenopprett backup<input type="file" id="saImp" accept=".json,application/json" hidden></label></div>
     <div class="acts"><span class="sp"></span><button class="btn red" id="setDone" type="button">Ferdig</button></div>
   </div>
@@ -595,9 +639,9 @@ details.trk li span:last-child{color:var(--mut);white-space:nowrap}
 .fchips button{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}
 .yslide{margin:10px 0 14px;text-align:center}.yslide output{display:block;font-size:44px;font-weight:900;line-height:1.1}
 .yslide input{width:100%;accent-color:var(--acc);height:34px}.yends{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
-.tcov{position:relative}.tgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr)}
-.tgrid i{background:linear-gradient(135deg,#232a44,#141a2e);border:1px solid rgba(255,255,255,.07);transition:opacity .45s,transform .45s}
-.tgrid i.off{opacity:0;transform:scale(.85)}
+.tcov{position:relative}.tlgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr)}
+.tlgrid i{background:linear-gradient(135deg,#232a44,#141a2e);border:1px solid rgba(255,255,255,.07);transition:opacity .45s,transform .45s}
+.tlgrid i.off{opacity:0;transform:scale(.85)}
 .qopts{grid-template-columns:1fr 1fr}.qopts button{text-align:center}
 .oddg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .oddg button{border:2px solid transparent;background:var(--card);color:inherit;border-radius:16px;padding:8px;font:inherit;text-align:left;cursor:pointer;min-width:0}
@@ -678,7 +722,7 @@ const SCOL=['#ff2b45','#ff4524','#ff650f','#ff8a00','#ffae00','#d9c400','#a6d915
 const col=s=>SCOL[Math.min(10,Math.max(1,Math.round(+s)||1))-1];
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
 const coverCss=(n,a)=>{const h=hash(n+a);return `background:linear-gradient(135deg,hsl(${h%360} 70% 45%),hsl(${(h>>3)%360} 75% 28%))`};
-const blob=u=>/^\/_blob\/[A-Za-z0-9]+$/.test(u||'')?u:'';
+const blob=u=>(/^\/_blob\/[A-Za-z0-9]+$/.test(u||'')||/^https:\/\/(cdn-images|e-cdns-images)\.dzcdn\.net\/images\/cover\/[a-f0-9]{32}\/[0-9x-]+\.jpg$/.test(u||''))?u:'';
 const sprOk=p=>Array.isArray(p)&&p.length===2&&Number.isInteger(p[0])&&Number.isInteger(p[1])&&p[0]>=0&&p[0]<1000&&p[1]>=0&&p[1]<100;
 let SPMAP=null;const dzUrl=id=>`https://api.deezer.com/album/${id}/image?size=big`;const spId=p=>SPMAP?SPMAP.get(p[0]*100+p[1]):null;
 const sprite=p=>{const id=spId(p);return id?`<img src="${dzUrl(id)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''};
@@ -823,7 +867,7 @@ let shown=[], shownQ='', mode2='cat';
 const findHave=f=>items[f.id]||Object.values(items).find(i=>norm(i.name)===norm(f.name)&&norm(art0(i.artist))===norm(art0(f.artist)));
 function renderHits(list,q){
   shown=list; shownQ=q;
-  $('results').innerHTML=list.map((f,i)=>{const have=findHave(f);const sub=[f.artist,f.year,f.genre].filter(Boolean);return `<li class="hit" data-i="${i}"><span class="cover sm" style="${coverCss(f.name,f.artist)}">${coverHtml(have||f,18)}</span><span class="t"><b>${hl(f.name,q)}</b><span>${sub.map((s,k)=>k===0?hl(s,q):esc(s)).join(' · ')}</span></span><button class="btn ${have?'ghost':''}" type="button">${have?'Har '+have.score:'Ranger'}</button></li>`}).join('');
+  $('results').innerHTML=list.map((f,i)=>{const have=findHave(f);const sub=[f.artist,f.year,f.genre].filter(Boolean);return `<li class="hit" data-i="${i}"><span class="cover sm" style="${coverCss(f.name,f.artist)}">${coverHtml(have||f,18)}</span><span class="t"><b>${hl(f.name,q)}${f.dzx?'<i class="dzt">DEEZER</i>':''}</b><span>${sub.map((s,k)=>k===0?hl(s,q):esc(s)).join(' · ')}</span></span><button class="btn ${have?'ghost':''}" type="button">${have?'Har '+have.score:'Ranger'}</button></li>`}).join('');
 }
 function refreshHits(){if(shown.length)renderHits(shown.map(f=>items[f.id]?{...f}:f),shownQ)}
 function runCat(){
@@ -832,15 +876,16 @@ function runCat(){
   if(q.length<2){renderHits([],'');$('more').hidden=true;$('msg').textContent=`${CAT.length.toLocaleString('no')} album i katalogen – begynn å skrive.`;return}
   const hits=searchCat(q).map(catItem);
   renderHits(hits,q);
-  $('msg').textContent=hits.length?'Trykk på et album for å rangere det.':'Ingen treff i katalogen – legg det til manuelt under.';
+  $('msg').textContent=hits.length?'Trykk på et album for å rangere det.':'Søker i Deezer …';
   $('more').hidden=false;
+  if(window.SA_ON)dzQueue(q,hits);
 }
 $('q').addEventListener('input',runCat);
 $('clr').addEventListener('click',()=>{$('q').value='';runCat();$('q').blur()});
 $('sForm').addEventListener('submit',e=>{e.preventDefault();runCat();$('q').blur()});
 $('results').addEventListener('click',e=>{
   const m=e.target.closest('button[data-man]');if(m){document.querySelector('details.man').open=true;$('mName').value=$('q').value.trim();$('mArtist').focus();return}
-  const li=e.target.closest('li.hit');if(!li)return;const f=shown[+li.dataset.i];if(!f)return;const h=findHave(f);open(h?{...f,...h,sp:h.sp||f.sp,cat:h.cat||f.cat}:f);
+  const li=e.target.closest('li.hit');if(!li)return;const f=shown[+li.dataset.i];if(!f)return;if(f.dzx&&!f.det){li.style.opacity=.5;dzDetail(f).finally(()=>{li.style.opacity='';const h=findHave(f);open(h?{...f,...h,coverImg:h.coverImg||f.coverImg}:f)});return}const h=findHave(f);open(h?{...f,...h,sp:h.sp||f.sp,cat:h.cat||f.cat}:f);
 });
 
 /* ---------- Spotify som reserve ---------- */
@@ -929,7 +974,7 @@ function renderTips(){
   const rated=Object.values(items), good=rated.filter(r=>r.score>=7);
   if(!good.length){$('tw').innerHTML='<p class="tempty">Gi noen album 7 eller mer, så finner jeg album som ligner.</p>';return}
   TL={top:recommend(rated)};
-  let h=dagensHtml()+`<p class="sub">Basert på ${rated.length} album du har rangert. Jo høyere karakter, jo mer teller albumet. Bokmerket legger albumet i Lytt senere, × skjuler det.</p><h3>Mest for deg</h3><div class="tgrid">${TL.top.slice(0,tipsN).map((o,i)=>tcard(o,i,'top')).join('')}</div>`;
+  let h=dagensHtml()+`<p class="sub">Basert på ${rated.length} album du har rangert. Jo høyere karakter, jo mer teller albumet. Bokmerket legger albumet i Lytt senere, × skjuler det.</p><h3>Mest for deg</h3><div class="tlgrid">${TL.top.slice(0,tipsN).map((o,i)=>tcard(o,i,'top')).join('')}</div>`;
   if(TL.top.length>tipsN)h+=`<button class="btn ghost tmore" id="tMore" type="button">Vis flere</button>`;
   const seeds=[...good].sort((a,b)=>b.score-a.score||b.ratedAt-a.ratedAt).slice(0,4);
   seeds.forEach((r,k)=>{const l=recommend([r]).slice(0,10);if(!l.length)return;TL['s'+k]=l;h+=`<h3>Fordi du ga ${esc(r.name)} ${r.score}</h3><p class="sub">${esc(r.artist)}</p><div class="trow">${l.map((o,i)=>tcard(o,i,'s'+k)).join('')}</div>`});
@@ -1078,7 +1123,7 @@ function renderHist(){
   <div class="hero"><div><b>${hrs(S.m)}</b><span>lyttet totalt</span></div><div><b>${nf(S.plays)}</b><span>avspillinger</span></div><div><b>${nf(S.artists)}</b><span>artister</span></div><div><b>${hrs(S.bestDay.m)}</b><span>rekorddag ${esc(ddmm(S.bestDay.d))}</span></div></div>
   <h3 id="mTitle">Lytting per måned</h3><div class="mfig"><svg id="mchart" role="img" aria-label="Minutter per måned"></svg></div><p class="sub" id="mInfo" style="margin-top:6px"></p>
   <h3>År for år</h3><div class="chips" id="ychips">${S.years.map(y=>`<button type="button" data-y="${esc(y)}" class="${String(y)===hYear?'on':''}">${esc(y)}</button>`).join('')}</div><div id="yrbox"></div>
-  ${unr.length?`<h3>Du hører mye på disse – men har ikke rangert dem</h3><p class="sub">Trykk for å gi karakter.</p><div class="tgrid">${unr.map(([k,v])=>{const c=catByKey(k),it=catItem(c);return `<button class="tc" type="button" data-c="${c.i}"><span class="cover" style="${coverCss(it.name,it.artist)}">${coverHtml(it,18)}</span><b>${esc(it.name)}</b><span class="a">${esc(it.artist)}</span><span class="why">${hrs(v[0])} · ${nf(v[1])} avspillinger</span></button>`}).join('')}</div>`:''}
+  ${unr.length?`<h3>Du hører mye på disse – men har ikke rangert dem</h3><p class="sub">Trykk for å gi karakter.</p><div class="tlgrid">${unr.map(([k,v])=>{const c=catByKey(k),it=catItem(c);return `<button class="tc" type="button" data-c="${c.i}"><span class="cover" style="${coverCss(it.name,it.artist)}">${coverHtml(it,18)}</span><b>${esc(it.name)}</b><span class="a">${esc(it.artist)}</span><span class="why">${hrs(v[0])} · ${nf(v[1])} avspillinger</span></button>`}).join('')}</div>`:''}
   <h3>Gjennom alle år</h3><div class="yr">
    <div class="box"><h4>Artister</h4><ol class="tl">${(T.art||[]).slice(0,10).map((x,k)=>artLi(x,k,maxA)).join('')}</ol></div>
    ${S.hasAlbum?`<div class="box"><h4>Album</h4><ol class="tl">${(T.alb||[]).slice(0,10).map((x,k)=>albLi(x,k)).join('')}</ol></div>`:''}
@@ -1429,17 +1474,17 @@ function renderNy(){
   const fol=(FOLLOW||[]).length?`<div class="fchips"><span>Du følger</span>${FOLLOW.map(f=>`<button type="button" data-fa="${+f[0]}" data-fn="${esc(f[1])}">${esc(f[1])}</button>`).join('')}</div>`:'';
   if(!V.length&&!fol){box.hidden=true;return}
   box.hidden=false;
-  box.innerHTML=`<div class="nyh"><h3>Nytt fra favorittene</h3><span>${up.length?up.length+' kommer snart':'siste 60 dager'}</span></div>${V.length?`<div class="nyrow">${V.map(x=>{const fut=String(x.r)>today;const fr=!S.has(String(x.i));return `<button type="button" data-ny="${x.i}" class="${fr?'fresh':''}"><span class="cover" style="${coverCss(x.t,x.a)}"><img src="${blob(x.c)}" alt="" loading="lazy">${fut?'<i class="soon">Kommer</i>':fr?'<i class="newb">Ny</i>':''}</span><b>${esc(x.t)}</b><small>${esc(x.a)} · ${fut?'kommer ':''}${ddmm(x.r)}</small></button>`}).join('')}</div>`:`<p class="mut" style="margin:0 0 12px;font-size:14px">Ingen nye album ennå – sjekkes hver fredag.</p>`}${fol}`;
+  box.innerHTML=`<div class="nyh"><h3>Nytt fra favorittene</h3><span>${up.length?up.length+' kommer snart':'siste 60 dager'}</span></div>${V.length?`<div class="nyrow">${V.map(x=>{const fut=String(x.r)>today;const fr=!S.has(String(x.i));return `<button type="button" data-ny="${x.i}" class="${fr?'fresh':''}"><span class="cover" style="${coverCss(x.t,x.a)}"><img src="${blob(x.c)}" alt="" loading="lazy">${fut?'<i class="soon">Kommer</i>':fr?'<i class="newb">Ny</i>':''}</span><b>${esc(x.t)}</b><small>${esc(x.a)} · ${fut?'kommer ':''}${ddmm(x.r)}</small></button>`}).join('')}</div>`:`<p class="mut" style="margin:0 0 12px;font-size:14px">Ingen nye album ennå – sjekkes når du åpner appen.</p>`}${fol}`;
 }
 $('nyut').addEventListener('click',e=>{const fa=e.target.closest('[data-fa]');if(fa){openArtist(fa.dataset.fn,+fa.dataset.fa);return}const b=e.target.closest('[data-ny]');if(!b||!NYUT)return;nyMark(b.dataset.ny);const x=NYUT.items.find(y=>String(y.i)===b.dataset.ny);if(!x)return;open({id:'dz-'+x.i,name:x.t,artist:x.a,year:String(x.r||'').slice(0,4),rel:x.r,coverImg:blob(x.c),genre:'',label:'',tracks:x.n||0,dur:0,url:''})});
 async function applyYF(){await waitCat();for(const[k,v]of Object.entries(YF)){const c=BYID_get(+k);if(c&&Array.isArray(v)){c.y=v[0];if(v[1])c.r=v[1]}}render()}
 var FOLLOW=[];let followDoc=null;
 const isFollowing=ai=>(FOLLOW||[]).some(f=>+f[0]===+ai);
-function toggleFollow(ai,name){if(!ai)return;FOLLOW=isFollowing(ai)?FOLLOW.filter(f=>+f[0]!==+ai):[...FOLLOW,[+ai,name]];try{followDoc&&followDoc.set({ids:FOLLOW,at:new Date().toISOString()}).catch(()=>{})}catch(e){}syncRelReq();renderNy();if(ART&&$('artv').classList.contains('on'))renderArtist()}
+function toggleFollow(ai,name){if(!ai)return;FOLLOW=isFollowing(ai)?FOLLOW.filter(f=>+f[0]!==+ai):[...FOLLOW,[+ai,name]];if(window.SA_ON){try{localStorage.setItem('albumdb-follow',JSON.stringify(FOLLOW))}catch(e){}clearTimeout(window.SA_RT);window.SA_RT=setTimeout(()=>saReleases(true),1500)}try{followDoc&&followDoc.set({ids:FOLLOW,at:new Date().toISOString()}).catch(()=>{})}catch(e){}syncRelReq();renderNy();if(ART&&$('artv').classList.contains('on'))renderArtist()}
 function nyFor(ai){const L=(NYUT&&Array.isArray(NYUT.items)?NYUT.items:[]).filter(x=>+x.ai===+ai&&blob(x.c));const today=new Date().toISOString().slice(0,10);return {up:L.filter(x=>String(x.r)>today).sort((a,b)=>String(a.r).localeCompare(String(b.r))),rec:L.filter(x=>String(x.r)<=today).sort((a,b)=>String(b.r).localeCompare(String(a.r)))}}
 function followHtml(){if(!ART||!ART.ai)return '';const on=isFollowing(ART.ai);const {up,rec}=nyFor(ART.ai);
   const info=up.length?`<div class="fnext"><span class="cover" style="${coverCss(up[0].t,up[0].a)}"><img src="${blob(up[0].c)}" alt=""></span><span><small>Neste album</small><b>${esc(up[0].t)}</b><em>Kommer ${ddmm(up[0].r)}</em></span></div>`:rec.length?`<div class="fnext"><span class="cover" style="${coverCss(rec[0].t,rec[0].a)}"><img src="${blob(rec[0].c)}" alt=""></span><span><small>Siste utgivelse</small><b>${esc(rec[0].t)}</b><em>${ddmm(rec[0].r)}</em></span></div>`:'';
-  return `<div class="follow"><button type="button" class="fbtn${on?' on':''}" data-follow="1">${on?'✓ Følger':'+ Følg'}</button><small>${on?'Nye og kommende album dukker opp på forsiden. Sjekkes hver fredag.':'Følg for å få vite når neste album kommer.'}</small></div>${info}`}
+  return `<div class="follow"><button type="button" class="fbtn${on?' on':''}" data-follow="1">${on?'✓ Følger':'+ Følg'}</button><small>${on?'Nye album dukker opp på forsiden. Sjekkes når du åpner appen.':'Følg for å få vite når neste album kommer.'}</small></div>${info}`}
 function startReleases(db,uid){
   followDoc=db.doc('data/users/'+uid+'/follow');
   try{followDoc.onSnapshot(d=>{const x=d.exists?d.data():null;FOLLOW=(x&&Array.isArray(x.ids))?x.ids:[];renderNy();syncRelReq();if(ART&&$('artv').classList.contains('on'))renderArtist()},()=>{})}catch(e){}
@@ -1527,7 +1572,7 @@ function qNext(){
     const opts=shuf([ar,...[...new Set([...sameG.slice(0,2),...others])].slice(0,3)]);
     const order=shuf([...Array(16).keys()]);
     QG.q={a,opts,ans:ar,shown:new Set([order[0]]),order,k:1};
-    QG.tm=setInterval(()=>{if(!QG||QG.ans||QG.kind!=='tiles'){clearInterval(QG&&QG.tm);return}if(QG.q.k<15){QG.q.shown.add(QG.q.order[QG.q.k++]);const el=document.querySelector(`.tgrid i[data-t="${QG.q.order[QG.q.k-1]}"]`);if(el)el.classList.add('off');const c=document.getElementById('tCnt');if(c)c.textContent=QG.q.k}},1300);
+    QG.tm=setInterval(()=>{if(!QG||QG.ans||QG.kind!=='tiles'){clearInterval(QG&&QG.tm);return}if(QG.q.k<15){QG.q.shown.add(QG.q.order[QG.q.k++]);const el=document.querySelector(`.tlgrid i[data-t="${QG.q.order[QG.q.k-1]}"]`);if(el)el.classList.add('off');const c=document.getElementById('tCnt');if(c)c.textContent=QG.q.k}},1300);
   }else if(QG.kind==='odd'){
     let q=null,t=0;
     while(!q&&t<40){t++;
@@ -1566,7 +1611,7 @@ function qPaint(){
     <div class="yslide"><output id="yOut">${A?A.g:q.v}</output><input type="range" id="yIn" min="1960" max="${new Date().getFullYear()}" step="1" value="${A?A.g:q.v}" ${A?'disabled':''}><div class="yends"><span>1960</span><span>${new Date().getFullYear()}</span></div></div>
     ${A?`<div class="gmsg">${A.d===0?'Midt i blinken! +100':`Riktig år: ${y} · ${A.d} år unna · +${A.p}`}</div>`:`<button class="btn" type="button" id="yOk" style="width:100%">Svar</button>`}`;
   }else if(QG.kind==='tiles'){
-    body=`<div class="bcov clear tcov">${ccov(q.a)}<div class="tgrid">${[...Array(16).keys()].map(t=>`<i data-t="${t}" class="${A||q.shown.has(t)?'off':''}"></i>`).join('')}</div></div>
+    body=`<div class="bcov clear tcov">${ccov(q.a)}<div class="tlgrid">${[...Array(16).keys()].map(t=>`<i data-t="${t}" class="${A||q.shown.has(t)?'off':''}"></i>`).join('')}</div></div>
     <p class="vs">Ruter avslørt: <b id="tCnt">${A?16:q.k}</b>/16</p>
     <div class="bopts qopts">${q.opts.map((o,k)=>`<button type="button" data-q="${k}" class="${A?(o===q.ans?'ok':(A.k===k?'no':'')):''}"><b>${esc(o)}</b></button>`).join('')}</div>
     <div class="gmsg">${A?(A.ok?`+${A.p} poeng – ${esc(q.a.name)}`:`Feil – det var ${esc(q.ans)} (${esc(q.a.name)})`):''}</div>`;
@@ -1718,7 +1763,7 @@ $('shSave').addEventListener('click',async()=>{
 });
 
 /* ---------- Ny versjon ---------- */
-const BUILD='20261211223730';
+const BUILD='20261213230500';
 let updFound=false,updTimer=null;
 function busy(){return $('veil').classList.contains('on')||$('setv').classList.contains('on')||['INPUT','TEXTAREA','SELECT'].includes((document.activeElement||{}).tagName)}
 let lastUpd=0;try{lastUpd=+localStorage.getItem('albumdb-sistoppd')||0}catch(e){}
@@ -1751,7 +1796,7 @@ async function saApply(){
 }
 async function saHistory(){
   try{SAROWS=(await saGet('rows'))||[]}catch(e){SAROWS=[]}
-  try{$('saUser').value=localStorage.getItem(SAK.user)||'';$('saKey').value=localStorage.getItem(SAK.key)||''}catch(e){}
+  try{$('saUser').value=localStorage.getItem(SAK.user)||'';$('saKey').value=localStorage.getItem(SAK.key)||''}catch(e){}saStatShow();
   await saApply();
   if(localStorage.getItem(SAK.user)&&localStorage.getItem(SAK.key))saLastfm(true);
 }
@@ -1785,31 +1830,7 @@ async function saFiles(files){
   const n=saMerge(rows);await saSet('rows',SAROWS);await saApply();
   toast(n?`La til ${nf(n)} avspillinger`:'Fant ingen nye avspillinger',false);
 }
-let saBusy=false;
-async function saLastfm(quiet){
-  const user=localStorage.getItem(SAK.user),key=localStorage.getItem(SAK.key);
-  if(!user||!key){if(!quiet)toast('Legg inn Last.fm-brukernavn og API-nøkkel');return}
-  if(saBusy)return;saBusy=true;
-  try{
-    const from=SAROWS.length?SAROWS[SAROWS.length-1][0]+1:0;
-    const rows=[];let page=1,pages=1;
-    do{
-      const u=`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(user)}&api_key=${encodeURIComponent(key)}&format=json&limit=200&page=${page}${from?'&from='+from:''}`;
-      const r=await fetch(u);const j=await r.json();
-      if(j.error){toast('Last.fm: '+(j.message||'feil'));break}
-      const rt=j.recenttracks||{};pages=+(rt['@attr']||{}).totalPages||1;
-      for(const t of [].concat(rt.track||[])){if(!t.date||(t['@attr']&&t['@attr'].nowplaying))continue;rows.push([+t.date.uts,t.name,(t.artist&&(t.artist['#text']||t.artist.name))||'',(t.album&&t.album['#text'])||'',0])}
-      page++;
-    }while(page<=pages&&page<=50);
-    const n=saMerge(rows);await saSet('rows',SAROWS);
-    try{localStorage.setItem('albumdb-lfm-synced',new Date().toLocaleString('no'))}catch(e){}
-    await saApply();
-    if(!quiet||n)toast(n?`Hentet ${nf(n)} nye avspillinger fra Last.fm`:'Ingen nye avspillinger',false);
-  }catch(e){console.warn(e);if(!quiet)toast('Fikk ikke kontakt med Last.fm')}
-  saBusy=false;
-}
 $('saFile').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length)saFiles(f)});
-$('saSync').addEventListener('click',()=>{try{localStorage.setItem(SAK.user,$('saUser').value.trim());localStorage.setItem(SAK.key,$('saKey').value.trim())}catch(e){}saLastfm(false)});
 $('saClear').addEventListener('click',async()=>{if(!confirm('Slette all lyttehistorikk i denne nettleseren?'))return;SAROWS=[];await saSet('rows',[]);await saApply();toast('Lyttehistorikken er slettet',false)});
 $('saExp').addEventListener('click',()=>{
   const data={app:'album-db',v:1,at:new Date().toISOString(),ls:{}};
@@ -1820,6 +1841,161 @@ $('saImp').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(!d||d.app!=='album-db'||!d.ls)throw 0;if(!confirm('Erstatte rangeringene og listene i denne nettleseren med backupen?'))return;for(const[k,v]of Object.entries(d.ls))if(/^album/.test(k))localStorage.setItem(k,v);location.reload()}catch(err){toast('Fant ikke en gyldig Album DB-backup')}
 });
+
+/* ---------- Deezer (JSONP, virker uten server) ---------- */
+let dzN=0;
+function dz(path){return new Promise((res,rej)=>{
+  const cb='__dz'+(++dzN)+'_'+Date.now(),s=document.createElement('script');
+  const clean=()=>{clearTimeout(t);try{delete window[cb]}catch(e){window[cb]=undefined}s.remove()};
+  const t=setTimeout(()=>{clean();rej(new Error('timeout'))},12000);
+  window[cb]=d=>{clean();d&&d.error?rej(new Error(d.error.message||'deezer')):res(d||{})};
+  s.onerror=()=>{clean();rej(new Error('net'))};
+  s.src='https://api.deezer.com/'+path+(path.includes('?')?'&':'?')+'output=jsonp&callback='+cb;
+  document.head.appendChild(s);
+})}
+const dzCover=a=>blob(a&&a.cover_medium)||'';
+let dzT=null,dzLast='';
+function dzQueue(q,hits){
+  clearTimeout(dzT);
+  if(q.length<3){if(!hits.length)$('msg').textContent='Skriv minst tre tegn for å søke i Deezer.';return}
+  dzT=setTimeout(()=>dzSearch(q,hits),450);
+}
+async function dzSearch(q,hits){
+  dzLast=q;
+  let d;try{d=await dz('search/album?limit=40&q='+encodeURIComponent(q))}catch(e){if($('q').value.trim()===q&&!hits.length)$('msg').textContent='Ingen treff, og fikk ikke kontakt med Deezer. Legg til manuelt under.';return}
+  if($('q').value.trim()!==q||mode2!=='cat')return;
+  const have=new Set(hits.map(h=>String(h.cat||'')));
+  const seen=new Set();
+  const extra=[];
+  for(const a of d.data||[]){
+    if(!a||!a.id||!a.title||!a.artist)continue;
+    if(a.record_type==='single')continue;
+    if(have.has(String(a.id))||(CAT&&BYID_get(a.id)))continue;
+    const k=norm(a.title)+'|'+norm(a.artist.name);if(seen.has(k))continue;seen.add(k);
+    if(hits.some(h=>norm(h.name)===norm(a.title)&&norm(art0(h.artist))===norm(a.artist.name)))continue;
+    extra.push({id:'dz-'+a.id,name:a.title,artist:a.artist.name,year:'',genre:'',label:'',tracks:a.nb_tracks||0,dur:0,coverImg:dzCover(a),url:'',dzx:1});
+    if(extra.length>=15)break;
+  }
+  if(!extra.length){if(!hits.length)$('msg').textContent='Ingen treff i katalogen eller hos Deezer – legg det til manuelt under.';return}
+  renderHits([...hits,...extra],q);
+  $('msg').textContent=hits.length?`Trykk på et album for å rangere det. ${extra.length} ekstra treff fra Deezer nederst.`:'Treff fra Deezer – trykk på et album for å rangere det.';
+}
+async function dzDetail(f){
+  try{
+    const a=await dz('album/'+String(f.id).replace('dz-',''));
+    f.det=1;
+    if(a.release_date){f.year=a.release_date.slice(0,4);f.rel=a.release_date}
+    const g=a.genres&&a.genres.data&&a.genres.data[0];if(g)f.genre=g.name;
+    if(a.label)f.label=a.label;
+    if(a.nb_tracks)f.tracks=a.nb_tracks;
+    if(a.duration)f.dur=a.duration;
+    if(!f.coverImg)f.coverImg=dzCover(a);
+    const ar=a.contributors&&a.contributors.filter(c=>c.role==='Main').map(c=>c.name);if(ar&&ar.length>1)f.artist=ar.join(', ');
+    if(TDUR&&a.tracks&&a.tracks.data){const an=words(art0(f.artist)).join(' ');for(const t of a.tracks.data)TDUR.set(words(t.title).join(' ')+'|'+an,+t.duration||0)}
+  }catch(e){f.det=1}
+}
+
+/* ---------- Nye utgivelser fra Deezer ---------- */
+function saFollowLoad(){try{const x=JSON.parse(localStorage.getItem('albumdb-follow')||'[]');FOLLOW=Array.isArray(x)?x:[]}catch(e){FOLLOW=[]}renderNy()}
+async function saReleases(force){
+  if(saReleases.busy)return;
+  let ids=[];try{ids=favArtists()}catch(e){}
+  let cache=null;try{cache=JSON.parse(localStorage.getItem('albumdb-nyut')||'null')}catch(e){}
+  if(cache&&Array.isArray(cache.items)){NYUT={items:cache.items};renderNy()}
+  if(!ids.length)return;
+  const key=ids.map(x=>+x[0]).sort((a,b)=>a-b).join(',');
+  if(!force&&cache&&cache.key===key&&Date.now()-cache.at<12*3600e3)return;
+  saReleases.busy=true;
+  const out=[],cut=new Date(Date.now()-120*864e5).toISOString().slice(0,10),seen=new Set();
+  for(const [ai,name] of ids){
+    try{
+      const d=await dz(`artist/${+ai}/albums?limit=50`);
+      for(const a of d.data||[]){
+        if(!a||a.record_type==='single'||!a.release_date||a.release_date<cut||seen.has(a.id))continue;
+        const c=dzCover(a);if(!c)continue;seen.add(a.id);
+        out.push({i:a.id,t:a.title,a:name,ai:+ai,r:a.release_date,c,n:a.nb_tracks||0});
+      }
+    }catch(e){}
+    await new Promise(r=>setTimeout(r,120));
+  }
+  NYUT={items:out};
+  try{localStorage.setItem('albumdb-nyut',JSON.stringify({key,at:Date.now(),items:out}))}catch(e){}
+  saReleases.busy=false;renderNy();
+  if(ART&&$('artv').classList.contains('on'))try{renderArtist()}catch(e){}
+}
+
+/* ---------- Last.fm ---------- */
+const LFM='https://ws.audioscrobbler.com/2.0/?format=json&';
+function lfErr(j,user){
+  const c=+(j&&j.error);
+  if(c===10||c===26)return 'Last.fm godtar ikke nøkkelen. Sjekk at du kopierte «API key» og ikke «Shared secret».';
+  if(c===6)return `Fant ingen Last.fm-bruker som heter «${user}». Sjekk stavingen.`;
+  if(c===17)return 'Profilen din skjuler lyttehistorikken. Slå av «Hide recent listening information» under Privacy i Last.fm-innstillingene.';
+  if(c===29)return 'Last.fm har for mange forespørsler akkurat nå. Prøv igjen om et par minutter.';
+  if(c===11||c===16)return 'Last.fm har problemer akkurat nå. Prøv igjen senere.';
+  return 'Last.fm svarte med en feil: '+((j&&j.message)||'ukjent');
+}
+function saStat(t,kind){const el=$('saStat');if(!el)return;el.textContent=t||'';el.className='mut'+(kind?' '+kind:'')}
+function saStatShow(){
+  const u=localStorage.getItem(SAK.user),s=localStorage.getItem('albumdb-lfm-synced');
+  if(u&&localStorage.getItem(SAK.key))saStat(`✓ Koblet til som ${u}${s?' · sist hentet '+s:''}`,'ok');else saStat('');
+}
+async function saConnect(){
+  const user=$('saUser').value.trim(),key=$('saKey').value.trim().toLowerCase();
+  $('saKey').value=key;
+  if(!user){saStat('Skriv inn Last.fm-brukernavnet ditt.','err');return}
+  if(!/^[0-9a-f]{32}$/.test(key)){saStat(key?`Nøkkelen ser ikke riktig ut. Den skal være 32 tegn med tall og bokstavene a–f (du har ${key.length} tegn).`:'Lim inn API-nøkkelen.','err');return}
+  saStat('Sjekker med Last.fm …');
+  let j;
+  try{const r=await fetch(LFM+'method=user.getinfo&user='+encodeURIComponent(user)+'&api_key='+key);j=await r.json()}
+  catch(e){saStat('Fikk ikke kontakt med Last.fm. Sjekk nettet og prøv igjen.','err');return}
+  if(!j||j.error||!j.user){saStat(lfErr(j,user),'err');return}
+  try{localStorage.setItem(SAK.user,j.user.name||user);localStorage.setItem(SAK.key,key)}catch(e){}
+  $('saUser').value=j.user.name||user;
+  saStat(`✓ Fant ${j.user.name} med ${nf(+j.user.playcount||0)} avspillinger. Henter …`,'ok');
+  await saLastfm(false);
+}
+let saBusy=false;
+async function saLastfm(quiet){
+  const user=localStorage.getItem(SAK.user),key=localStorage.getItem(SAK.key);
+  if(!user||!key){if(!quiet)saStat('Legg inn brukernavn og nøkkel først.','err');return}
+  if(saBusy)return;saBusy=true;
+  try{
+    const from=SAROWS.length?SAROWS[SAROWS.length-1][0]+1:0;
+    const rows=[];let page=1,pages=1,err=null;
+    do{
+      const r=await fetch(`${LFM}method=user.getrecenttracks&limit=200&user=${encodeURIComponent(user)}&api_key=${encodeURIComponent(key)}&page=${page}${from?'&from='+from:''}`);
+      const j=await r.json();
+      if(j.error){err=lfErr(j,user);break}
+      const rt=j.recenttracks||{};pages=+(rt['@attr']||{}).totalPages||1;
+      for(const t of [].concat(rt.track||[])){if(!t||!t.date||(t['@attr']&&t['@attr'].nowplaying))continue;rows.push([+t.date.uts,t.name,(t.artist&&(t.artist['#text']||t.artist.name))||'',(t.album&&t.album['#text'])||'',0])}
+      if(!quiet&&pages>1)saStat(`Henter fra Last.fm … side ${page} av ${Math.min(pages,50)}`,'ok');
+      page++;
+    }while(page<=pages&&page<=50);
+    const n=saMerge(rows);
+    if(n)await saSet('rows',SAROWS);
+    if(!err){try{localStorage.setItem('albumdb-lfm-synced',new Date().toLocaleString('no',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}catch(e){}}
+    if(n)await saApply();
+    if(err){if(!quiet)saStat(err,'err')}
+    else{saStatShow();if(!quiet||n)toast(n?`Hentet ${nf(n)} nye avspillinger fra Last.fm`:'Ingen nye avspillinger',false)}
+  }catch(e){console.warn(e);if(!quiet)saStat('Fikk ikke kontakt med Last.fm. Sjekk nettet og prøv igjen.','err')}
+  saBusy=false;
+}
+$('saSync').addEventListener('click',saConnect);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&window.SA_ON){const l=+localStorage.getItem('albumdb-lfm-last')||0;if(Date.now()-l>10*60e3){try{localStorage.setItem('albumdb-lfm-last',String(Date.now()))}catch(e){}saLastfm(true)}}});
+
+/* ---------- Velkommen ---------- */
+function saWelcome(){
+  let seen=false;try{seen=!!localStorage.getItem('albumdb-velkommen')}catch(e){}
+  if(seen||Object.keys(items).length)return;
+  $('welv').classList.add('on');
+}
+function welDone(){try{localStorage.setItem('albumdb-velkommen','1')}catch(e){}$('welv').classList.remove('on')}
+$('welGo').addEventListener('click',()=>{welDone();setTimeout(()=>$('q').focus(),200)});
+$('welRest').addEventListener('click',()=>{welDone();applyTheme();$('setv').classList.add('on');setTimeout(()=>$('saExp').scrollIntoView({behavior:'smooth',block:'center'}),250)});
+
+/* ---------- Installerbar app ---------- */
+if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ---------- Oppstart ---------- */
 loadLocal();render();route();
@@ -1833,7 +2009,7 @@ fetch('catalog.json').then(r=>r.json()).then(d=>{
 (async()=>{
   const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
   const uid=user?await user.id():null;
-  if(!db||!uid){$('store').textContent='Lagres i denne nettleseren. Ta backup under ⚙︎ Innstillinger.';saHistory();laterLocal();return}
+  if(!db||!uid){$('store').textContent='Lagres i denne nettleseren. Ta backup under ⚙︎ Innstillinger.';window.SA_ON=true;saHistory();laterLocal();saFollowLoad();waitCat().then(()=>saReleases(false));saWelcome();return}
   loadHistory(db,uid);
   startLater(db,uid);
   loadTheme(db,uid);
